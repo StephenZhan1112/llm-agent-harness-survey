@@ -1,0 +1,19 @@
+id,generation,admission,allocation,state_update,recommendation,study_method
+ace,"Playbook, task trajectories and reflection",Use playbook on subsequent tasks,Task feedback; optional passes,Merge curated bullet deltas,Evolved playbook,ace
+adas,Archive-conditioned design and reflection,Evaluate reflected proposal,Fixed validation set and repetitions,Append agent and metrics,Final agent archive,
+bopro,BO-guided history retrieval for LLM context,Evaluate generated solutions,Fixed task evaluator,Add solutions and scores; update GP,Best observed solution,
+dgm,Score/child-count parents; diagnostics,Initial offspring evaluation,Gates expand task coverage,Archive functional agents,Agent archive,
+funsearch,Score-biased island clusters; shorter programs,Evaluate sampled programs,Fixed user-specified inputs,Valid programs and scores; reset weak islands,Best-scoring stored programs,
+gepa,Pareto parent; trace-guided edits,Minibatch gain admits full evaluation,"Minibatch, then full selection set","Admitted children, scores and ancestry",Highest mean on selection set,gepa
+hbbops,Fixed pool; structural embeddings,GP-EI; top-ranked promotion,Hyperband; nested task subsets,Fidelity-specific data; GP refit,Lowest full-validation error,
+hgm,Clade-based Thompson parent; self-modification,Agents with tasks remaining,Node-level Thompson draws; widening,Tree; node/clade success and failure counts,Highest posterior utility percentile,
+instructzero,GP-EI soft prompt; fixed decoder/exemplars,Evaluate decoded instruction,Fixed validation set,Refit instruction-coupled GP,Best validation instruction,
+llambo,Scored history; target objective,EI from LLM predictions,One objective query per selected point,Append point and observed value,Best observed point,
+meta-harness,"Agent chooses code, scores and traces",Validity check,Search-set evaluation,"Keep harnesses, feedback and Pareto frontier",Pareto frontier,meta-harness
+miprov2,Grounded instructions; bootstrapped demos,TPE selects module combinations,Training minibatches; periodic full set,Update TPE with program scores,Best fully evaluated program,miprov2
+opro,Top instructions with scores; task examples,Evaluate generated instructions,Fixed training sample,Append scores; top instructions in context,Highest training-score instructions,opro
+promptagent,UCT-selected node; errors and ancestor prompts,Evaluate generated children,Fixed held-out reward set,Retain tree; update visits and values,Highest-reward node on highest-mean path,promptagent
+protegi,Beam prompts; error critiques and edits,Successors enter bandit selection,"UCB, UCB-E or elimination allocates examples",Update scores; retain next beam,Best-scoring prompt in final beam,protegi
+shinkaevolve,Island parents; inspirations; UCB LLM choice,Validity and novelty filters,Task-specific evaluator,Update elite islands and LLM bandit,Best observed program,shinkaevolve
+tosfit,Samples from GP-guided LLM policy,Evaluate first samples of final batch,One reward query per admitted sample,Update GP and fine-tune policy,Highest observed reward,
+triple,Fixed prompt pool,All active prompts eligible,SH: equal phase pulls; CR: least-pulled arm,Update means; eliminate arms,SH survivor; CR highest-mean survivor,

@@ -1,0 +1,30 @@
+{
+  "bootstrap_trace_semantics": "actual_decision_calls_in_successful_search_episodes",
+  "decision_schema": "messages_tools_to_completion_json_v1",
+  "demonstrations": [],
+  "kind": "dspy_program",
+  "predictor_state": {
+    "demos": [],
+    "lm": null,
+    "signature": {
+      "fields": [
+        {
+          "description": "JSON of public system/user/tool/assistant messages for this real decision",
+          "prefix": "Messages Json:"
+        },
+        {
+          "description": "JSON of the tools exposed to the task agent, or []",
+          "prefix": "Tools Json:"
+        },
+        {
+          "description": "JSON object: content string and optional OpenAI tool_calls list",
+          "prefix": "Completion Json:"
+        }
+      ],
+      "instructions": "Choose the next legal action from the actual agent's observable context.\n\nReturn a JSON object with content (the ordinary assistant response) and\ntool_calls (OpenAI function-call schema, empty if unused). Respect the\ncaller's public action format. Do not include private internal reasoning.\n\nYou are a customer service agent that helps the user according to the <policy> provided below.\nIn each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time.\n\nTry to be helpful and always follow the policy. Always make sure you generate valid JSON only."
+    },
+    "traces": [],
+    "train": []
+  },
+  "text": "Choose the next legal action from the actual agent's observable context.\n\nReturn a JSON object with content (the ordinary assistant response) and\ntool_calls (OpenAI function-call schema, empty if unused). Respect the\ncaller's public action format. Do not include private internal reasoning.\n\nYou are a customer service agent that helps the user according to the <policy> provided below.\nIn each turn you can either:\n- Send a message to the user.\n- Make a tool call.\nYou cannot do both at the same time.\n\nTry to be helpful and always follow the policy. Always make sure you generate valid JSON only."
+}

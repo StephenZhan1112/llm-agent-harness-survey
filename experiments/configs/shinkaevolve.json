@@ -1,0 +1,358 @@
+[
+  {
+    "benchmark": "appworld",
+    "candidate_interface": "Optimize a reusable agent harness, not a task-specific answer. The same frozen harness must handle unseen tasks. Candidate code executes only inside a credential-free sandbox; no filesystem/network access to host, scorer or credentials. Use only standard Python and the supplied runtime tools. Return the complete Python module including imports, helpers, and its exact entry function; do not assume host packages. Do not alter model identities, budgets or evaluator. Define solve(task, rt). task contains instruction, supervisor, app_descriptions (name->description), task_datetime. rt.llm(messages, system=None, stop_sequences=None, max_tokens=None) returns a dict with text. rt.execute(Python source) returns output and task_completed. rt.limits contains shared resource bounds. Python commands interact with real apis in the official AppWorld environment.",
+    "embedding_model": "titan-embed-text-v2:0",
+    "evaluation_workers": 4,
+    "method": "shinkaevolve",
+    "model_roles": {
+      "executor": {
+        "max_tokens": 4096,
+        "model_id": "claude-haiku-5-5"
+      },
+      "optimizer_default": {
+        "max_tokens": 16384,
+        "model_id": "claude-opus-5-5"
+      },
+      "optimizer_pool": [
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-opus-5-5"
+        },
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    "nomination_reserve_usd": 1.6858029967872,
+    "options": {
+      "archive_size": 40,
+      "candidate_kind": "code",
+      "code_embed_sim_threshold": 0.99,
+      "embedding_required": true,
+      "llm_dynamic_selection": "ucb",
+      "max_evaluation_jobs": 2,
+      "max_novelty_attempts": 3,
+      "max_patch_attempts": 2,
+      "max_patch_resamples": 3,
+      "max_proposal_jobs": 2,
+      "max_tokens": 16384,
+      "meta_rec_interval": 10,
+      "nomination_shortlist": 3,
+      "num_generations": 100000,
+      "num_islands": 4,
+      "patch_type_probs": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "patch_types": [
+        "diff",
+        "full",
+        "cross"
+      ]
+    },
+    "runs": [
+      "claude-appworld-shinkaevolve-high-101",
+      "claude-appworld-shinkaevolve-high-202",
+      "claude-appworld-shinkaevolve-high-303",
+      "claude-appworld-shinkaevolve-low-101",
+      "claude-appworld-shinkaevolve-low-202",
+      "claude-appworld-shinkaevolve-low-303",
+      "claude-appworld-shinkaevolve-medium-101",
+      "claude-appworld-shinkaevolve-medium-202",
+      "claude-appworld-shinkaevolve-medium-303",
+      "claude-appworld-shinkaevolve-medium-404",
+      "claude-appworld-shinkaevolve-medium-505"
+    ],
+    "stack": "claude"
+  },
+  {
+    "benchmark": "scienceworld",
+    "candidate_interface": "Optimize a reusable agent harness, not a task-specific answer. The same frozen harness must handle unseen tasks. Candidate code executes only inside a credential-free sandbox; no filesystem/network access to host, scorer or credentials. Use only standard Python and the supplied runtime tools. Return the complete Python module including imports, helpers, and its exact entry function; do not assume host packages. Do not alter model identities, budgets or evaluator. Define run_episode(env,llm). env.reset()->observation, env.step(action)->(observation,done), env.task_description(), env.action_templates(), env.valid_actions(), env.look(), env.inventory(). llm.complete(messages,system=None)->text. Execute actions in the real ScienceWorld environment; stop when done. Shared native world/action/model limits remain authoritative.",
+    "embedding_model": "titan-embed-text-v2:0",
+    "evaluation_workers": 4,
+    "method": "shinkaevolve",
+    "model_roles": {
+      "executor": {
+        "max_tokens": 1024,
+        "model_id": "claude-haiku-5-5"
+      },
+      "optimizer_default": {
+        "max_tokens": 16384,
+        "model_id": "claude-opus-5-5"
+      },
+      "optimizer_pool": [
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-opus-5-5"
+        },
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-sonnet-5-5"
+        }
+      ]
+    },
+    "nomination_reserve_usd": 4.47803067980315,
+    "options": {
+      "archive_size": 40,
+      "candidate_kind": "code",
+      "code_embed_sim_threshold": 0.99,
+      "embedding_required": true,
+      "llm_dynamic_selection": "ucb",
+      "max_evaluation_jobs": 2,
+      "max_novelty_attempts": 3,
+      "max_patch_attempts": 2,
+      "max_patch_resamples": 3,
+      "max_proposal_jobs": 2,
+      "max_tokens": 16384,
+      "meta_rec_interval": 10,
+      "nomination_shortlist": 3,
+      "num_generations": 100000,
+      "num_islands": 4,
+      "patch_type_probs": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "patch_types": [
+        "diff",
+        "full",
+        "cross"
+      ]
+    },
+    "runs": [
+      "claude-scienceworld-shinkaevolve-high-101",
+      "claude-scienceworld-shinkaevolve-high-202",
+      "claude-scienceworld-shinkaevolve-high-303",
+      "claude-scienceworld-shinkaevolve-low-101",
+      "claude-scienceworld-shinkaevolve-low-202",
+      "claude-scienceworld-shinkaevolve-low-303",
+      "claude-scienceworld-shinkaevolve-medium-101",
+      "claude-scienceworld-shinkaevolve-medium-202",
+      "claude-scienceworld-shinkaevolve-medium-303",
+      "claude-scienceworld-shinkaevolve-medium-404",
+      "claude-scienceworld-shinkaevolve-medium-505"
+    ],
+    "stack": "claude"
+  },
+  {
+    "benchmark": "tau2",
+    "candidate_interface": "Optimize a reusable agent harness, not a task-specific answer. The same frozen harness must handle unseen tasks. Candidate code executes only inside a credential-free sandbox; no filesystem/network access to host, scorer or credentials. Use only standard Python and the supplied runtime tools. Return the complete Python module including imports, helpers, and its exact entry function; do not assume host packages. Do not alter model identities, budgets or evaluator. Define create_policy(context)->object with act(observation,rt). context contains official_system_prompt, tools, history. observation.incoming is user_message or tool results. rt.llm(messages,system=None,tools=None) returns content (provider text/tool-use blocks), text, tool_calls. Return {content,tool_calls:[{id?,name,arguments}]}. Official policies and user simulation remain external and authoritative.",
+    "embedding_model": "titan-embed-text-v2:0",
+    "evaluation_workers": 4,
+    "method": "shinkaevolve",
+    "model_roles": {
+      "executor": {
+        "max_tokens": 32768,
+        "model_id": "qwen3-next-80b-a3b",
+        "thinking": true
+      },
+      "optimizer_default": {
+        "max_tokens": 32768,
+        "model_id": "qwen3-next-80b-a3b",
+        "thinking": true
+      },
+      "optimizer_pool": [
+        {
+          "max_tokens": 32768,
+          "model_id": "qwen3-next-80b-a3b"
+        },
+        {
+          "max_tokens": 32768,
+          "model_id": "qwen3-vl-235b-a22b"
+        }
+      ],
+      "user_sim": {
+        "max_tokens": 4096,
+        "model_id": "qwen3-32b-v1:0"
+      },
+      "user_simulator": {
+        "model_id": "qwen3-32b"
+      }
+    },
+    "nomination_reserve_usd": 3.602395946210892,
+    "options": {
+      "archive_size": 40,
+      "candidate_kind": "code",
+      "code_embed_sim_threshold": 0.99,
+      "embedding_required": true,
+      "llm_dynamic_selection": "ucb",
+      "max_evaluation_jobs": 2,
+      "max_novelty_attempts": 3,
+      "max_patch_attempts": 2,
+      "max_patch_resamples": 3,
+      "max_proposal_jobs": 2,
+      "max_tokens": 32768,
+      "meta_rec_interval": 10,
+      "nomination_shortlist": 3,
+      "num_generations": 100000,
+      "num_islands": 4,
+      "patch_type_probs": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "patch_types": [
+        "diff",
+        "full",
+        "cross"
+      ]
+    },
+    "runs": [
+      "qwen-tau2-shinkaevolve-medium-101",
+      "qwen-tau2-shinkaevolve-medium-202",
+      "qwen-tau2-shinkaevolve-medium-303",
+      "qwen-tau2-shinkaevolve-medium-404",
+      "qwen-tau2-shinkaevolve-medium-505"
+    ],
+    "stack": "qwen"
+  },
+  {
+    "benchmark": "tau2",
+    "candidate_interface": "Optimize a reusable agent harness, not a task-specific answer. The same frozen harness must handle unseen tasks. Candidate code executes only inside a credential-free sandbox; no filesystem/network access to host, scorer or credentials. Use only standard Python and the supplied runtime tools. Return the complete Python module including imports, helpers, and its exact entry function; do not assume host packages. Do not alter model identities, budgets or evaluator. Define create_policy(context)->object with act(observation,rt). context contains official_system_prompt, tools, history. observation.incoming is user_message or tool results. rt.llm(messages,system=None,tools=None) returns content (provider text/tool-use blocks), text, tool_calls. Return {content,tool_calls:[{id?,name,arguments}]}. Official policies and user simulation remain external and authoritative.",
+    "embedding_model": "titan-embed-text-v2:0",
+    "evaluation_workers": 4,
+    "method": "shinkaevolve",
+    "model_roles": {
+      "executor": {
+        "max_tokens": 4096,
+        "model_id": "claude-haiku-5-5"
+      },
+      "optimizer_default": {
+        "max_tokens": 16384,
+        "model_id": "claude-opus-5-5"
+      },
+      "optimizer_pool": [
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-opus-5-5"
+        },
+        {
+          "max_tokens": 16384,
+          "model_id": "claude-sonnet-5-5"
+        }
+      ],
+      "user_sim": {
+        "max_tokens": 4096,
+        "model_id": "claude-sonnet-5-5"
+      },
+      "user_simulator": {
+        "model_id": "claude-sonnet-5-5"
+      }
+    },
+    "nomination_reserve_usd": 18.68329184574362,
+    "options": {
+      "archive_size": 40,
+      "candidate_kind": "code",
+      "code_embed_sim_threshold": 0.99,
+      "embedding_required": true,
+      "llm_dynamic_selection": "ucb",
+      "max_evaluation_jobs": 2,
+      "max_novelty_attempts": 3,
+      "max_patch_attempts": 2,
+      "max_patch_resamples": 3,
+      "max_proposal_jobs": 2,
+      "max_tokens": 16384,
+      "meta_rec_interval": 10,
+      "nomination_shortlist": 3,
+      "num_generations": 100000,
+      "num_islands": 4,
+      "patch_type_probs": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "patch_types": [
+        "diff",
+        "full",
+        "cross"
+      ]
+    },
+    "runs": [
+      "claude-tau2-shinkaevolve-high-101",
+      "claude-tau2-shinkaevolve-high-202",
+      "claude-tau2-shinkaevolve-high-303",
+      "claude-tau2-shinkaevolve-low-101",
+      "claude-tau2-shinkaevolve-low-202",
+      "claude-tau2-shinkaevolve-low-303",
+      "claude-tau2-shinkaevolve-medium-101",
+      "claude-tau2-shinkaevolve-medium-202",
+      "claude-tau2-shinkaevolve-medium-303",
+      "claude-tau2-shinkaevolve-medium-404",
+      "claude-tau2-shinkaevolve-medium-505"
+    ],
+    "stack": "claude"
+  },
+  {
+    "benchmark": "tau2",
+    "candidate_interface": "Optimize a reusable agent harness, not a task-specific answer. The same frozen harness must handle unseen tasks. Candidate code executes only inside a credential-free sandbox; no filesystem/network access to host, scorer or credentials. Use only standard Python and the supplied runtime tools. Return the complete Python module including imports, helpers, and its exact entry function; do not assume host packages. Do not alter model identities, budgets or evaluator. Define create_policy(context)->object with act(observation,rt). context contains official_system_prompt, tools, history. observation.incoming is user_message or tool results. rt.llm(messages,system=None,tools=None) returns content (provider text/tool-use blocks), text, tool_calls. Return {content,tool_calls:[{id?,name,arguments}]}. Official policies and user simulation remain external and authoritative.",
+    "embedding_model": "titan-embed-text-v2:0",
+    "evaluation_workers": 4,
+    "method": "shinkaevolve",
+    "model_roles": {
+      "executor": {
+        "max_tokens": 4096,
+        "model_id": "gpt-5.6-luna"
+      },
+      "optimizer_default": {
+        "max_tokens": 16384,
+        "model_id": "gpt-5.6-sol"
+      },
+      "optimizer_pool": [
+        {
+          "max_tokens": 16384,
+          "model_id": "gpt-5.6-sol"
+        },
+        {
+          "max_tokens": 16384,
+          "model_id": "gpt-5.6-terra"
+        }
+      ],
+      "user_sim": {
+        "max_tokens": 4096,
+        "model_id": "gpt-5.6-luna"
+      },
+      "user_simulator": {
+        "model_id": "gpt-5.6-luna"
+      }
+    },
+    "nomination_reserve_usd": 4.31237912574362,
+    "options": {
+      "archive_size": 40,
+      "candidate_kind": "code",
+      "code_embed_sim_threshold": 0.99,
+      "embedding_required": true,
+      "llm_dynamic_selection": "ucb",
+      "max_evaluation_jobs": 2,
+      "max_novelty_attempts": 3,
+      "max_patch_attempts": 2,
+      "max_patch_resamples": 3,
+      "max_proposal_jobs": 2,
+      "max_tokens": 16384,
+      "meta_rec_interval": 10,
+      "nomination_shortlist": 3,
+      "num_generations": 100000,
+      "num_islands": 4,
+      "patch_type_probs": [
+        0.6,
+        0.3,
+        0.1
+      ],
+      "patch_types": [
+        "diff",
+        "full",
+        "cross"
+      ]
+    },
+    "runs": [
+      "gpt-tau2-shinkaevolve-medium-101",
+      "gpt-tau2-shinkaevolve-medium-202",
+      "gpt-tau2-shinkaevolve-medium-303",
+      "gpt-tau2-shinkaevolve-medium-404",
+      "gpt-tau2-shinkaevolve-medium-505"
+    ],
+    "stack": "gpt"
+  }
+]

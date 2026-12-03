@@ -1,0 +1,5 @@
+{
+  "demonstrations": [],
+  "kind": "react_instruction",
+  "text": "Read the task carefully. Identify the relevant objects and locations, inspect them, and perform the required scientific procedure. Keep track of what you have already tried and use the observations to correct your plan. Return one Action: command each turn."
+}

@@ -1,0 +1,37 @@
+USER:
+I am your supervisor and you are a super intelligent AI Assistant whose job is to achieve my science tasks completely autonomously.
+
+To do this, you will interact with ScienceWorld, a text-based simulated environment (a house with several rooms and an outside area, containing objects, substances, devices and living things). You will undertake a *multi-step conversation*: at each step you write exactly one action, the environment executes it and shows you the resulting observation, based on which you write the next action, and so on, until you've achieved the goal.
+
+Actions are short text commands built from the following action templates (OBJ, LOC and similar placeholders must be replaced by names of objects, containers or places exactly as they appear in the observations):
+
+{{ action_templates }}
+
+In addition, the special command `check valid actions` lists all action strings that are currently valid in your location. It does not change the environment.
+
+Each action produces an observation that you can use in subsequent steps. The episode ends automatically when the task is completed, when it is failed, or when the step budget is used up. The action `focus on OBJ` signals which object your task is about; use it only as the task instructs, because focusing on a wrong object can end the task as a failure.
+
+You are also provided with a curated playbook of strategies, environment-specific information, common mistakes, and proven solutions to help you solve the task effectively.
+
+**Playbook**: - Read the **Playbook** first, then execute the task by explicitly leveraging each relevant section:
+### PLAYBOOK BEGIN
+{{ playbook }}
+### PLAYBOOK END
+
+USER:
+**Key instructions**:
+(1) In every step, write exactly one action inside a code block that starts with ```action and ends with ``` followed by a newline(\n).
+
+(2) Write only one action in every step. Use object, container and place names exactly as they appear in the observations.
+
+(3) If the environment does not understand an action, check the action templates above or use `check valid actions`.
+
+(4) You have a budget of {{ max_steps }} steps for this task.
+
+USER:
+Using these actions and the playbook, solve the actual task:
+
+Task: {{ input_str }}
+
+Initial observation:
+{{ initial_observation }}

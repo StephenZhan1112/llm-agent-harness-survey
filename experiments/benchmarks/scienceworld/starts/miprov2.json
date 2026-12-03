@@ -1,0 +1,30 @@
+{
+  "bootstrap_trace_semantics": "actual_decision_calls_in_successful_search_episodes",
+  "decision_schema": "messages_tools_to_completion_json_v1",
+  "demonstrations": [],
+  "kind": "dspy_program",
+  "predictor_state": {
+    "demos": [],
+    "lm": null,
+    "signature": {
+      "fields": [
+        {
+          "description": "JSON of public system/user/tool/assistant messages for this real decision",
+          "prefix": "Messages Json:"
+        },
+        {
+          "description": "JSON of the tools exposed to the task agent, or []",
+          "prefix": "Tools Json:"
+        },
+        {
+          "description": "JSON object: content string and optional OpenAI tool_calls list",
+          "prefix": "Completion Json:"
+        }
+      ],
+      "instructions": "Choose the next legal action from the actual agent's observable context.\n\nReturn a JSON object with content (the ordinary assistant response) and\ntool_calls (OpenAI function-call schema, empty if unused). Respect the\ncaller's public action format. Do not include private internal reasoning.\n\nRead the task carefully. Identify the relevant objects and locations, inspect them, and perform the required scientific procedure. Keep track of what you have already tried and use the observations to correct your plan. Return one Action: command each turn."
+    },
+    "traces": [],
+    "train": []
+  },
+  "text": "Choose the next legal action from the actual agent's observable context.\n\nReturn a JSON object with content (the ordinary assistant response) and\ntool_calls (OpenAI function-call schema, empty if unused). Respect the\ncaller's public action format. Do not include private internal reasoning.\n\nRead the task carefully. Identify the relevant objects and locations, inspect them, and perform the required scientific procedure. Keep track of what you have already tried and use the observations to correct your plan. Return one Action: command each turn."
+}

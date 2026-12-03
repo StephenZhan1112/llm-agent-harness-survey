@@ -1,0 +1,8 @@
+<playbook>
+The following playbook is a curated collection of strategies, insights and common mistakes accumulated from previous customer-service episodes.
+Read the playbook carefully and apply relevant strategies, formulas, and insights.
+Pay attention to common mistakes listed in the playbook and avoid them.
+The playbook is advisory: whenever it conflicts with the <policy> above, follow the policy.
+
+{playbook}
+</playbook>
